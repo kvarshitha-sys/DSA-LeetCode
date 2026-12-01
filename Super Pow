@@ -1,0 +1,27 @@
+class Solution {
+    private static final int MOD = 1337;
+    public int superPow(int a, int[] b) {
+        return helper (a % MOD, b, b.length - 1);
+    }
+    private int helper(int base, int[] b, int idx) {
+        if (idx < 0) {
+            return 1;
+        }
+        int lastDigit = b[idx];
+        int part1 = powMod(base, lastDigit);
+        int part2 = powMod(helper(base, b, idx - 1), 10);
+        return (int) (((long) part1 * part2) % MOD);
+    }
+    private int powMod(int x, int k) {
+        long res = 1;
+        long cur = x % MOD;
+        while (k > 0) {
+            if ((k & 1) == 1) {
+                res = (res * cur) % MOD;
+            }
+            cur = (cur * cur) % MOD;
+            k >>= 1;
+        }
+        return(int) res;
+    }
+}
