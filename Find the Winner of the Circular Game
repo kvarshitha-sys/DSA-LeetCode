@@ -1,0 +1,10 @@
+class Solution {
+    public int findTheWinner(int n, int k) {
+        int winnerIndex = 0;
+        for(int friends = 2; friends <= n; friends++) {
+            winnerIndex = (winnerIndex + k) % friends;
+        }
+        return winnerIndex + 1;
+        
+    }
+}
