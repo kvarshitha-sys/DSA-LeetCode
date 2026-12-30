@@ -1,0 +1,55 @@
+class Solution {
+    public String countOfAtoms(String formula) {
+        int i = 0, n = formula.length();
+        Deque > stack = new ArrayDeque<>();
+        stack.push(new TreeMap<>());
+        while ( i < n) {
+            char c = formula.charAt(i);
+            if (c == '(') {
+                stack.push(new TreeMap<>());
+                i++;
+            } else if (c == ')') {
+                Map<String, Integer> top = stack.pop();
+                int mult = readInt(formula, ++i);
+                i = nextIndex(formula, i);
+                Map<String, Integer> cur = stack.peek();
+                top.forEach((k, v) -> cur.merge(k, v * mult, Integer::sum));
+            }
+            else {
+                int start = i++;
+                while (i < n && Character.isLowerCase(formula.charAt(i))){ 
+                    i++;
+                }
+                String atom = formula.substring(start, i);
+                int[] parsed = readInt(formula, i);
+                int count = parsed[0];
+                i = parsed[1];
+
+                Map<String, Integer> cur = stack.peek();
+                cur.merge(atom,count, Integer::sum);
+                
+            }
+        }
+        Map<String, Integer> result = Stack.pop();
+        StringBuilder sb = new StringBuilder();
+        for (Map.Entry<String, Integer> entry : result.entrySet()) {
+            sb.append(entry.getKey());
+            if (entry.getValue() > 1) {
+                sb.append (entry.getValue());
+            }
+        }
+        return sb.toString();
+        
+    }
+    private int[] readInt(String s, int idx) {
+        int n = s.length();
+        int val = 0;
+        boolean hasDigit = false;
+        while (idx < n && Character.isDigit(s.charAt(idx))){
+            val = val * 10 + (s.charAt(idx) - '0');
+            idx++;
+            hasDigit = true;
+        }
+        return new int[]{hasDigit ? val : 1, idx};
+    }
+}
