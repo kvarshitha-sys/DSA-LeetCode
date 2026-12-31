@@ -1,0 +1,29 @@
+import java.util.*;
+
+class Solution {
+    public List<List<String>> solveNQueens(int n) {
+        List<List<String>> res = new ArrayList<>();
+        char[][] board = new char[n][n];
+        for (char[] row : board) Arrays.fill(row, '.');
+        backtrack(0, n, 0, 0, 0, board, res);
+        return res;
+    }
+
+    private void backtrack(int r, int n, int cols, int d1, int d2, char[][] board, List<List<String>> res) {
+        if (r == n) {
+            List<String> cur = new ArrayList<>(n);
+            for (char[] row : board) cur.add(new String(row));
+            res.add(cur);
+            return;
+        }
+        int avail = ((1 << n) - 1) & ~(cols | d1 | d2);
+        while (avail != 0) {
+            int bit = avail & -avail;
+            int c = Integer.numberOfTrailingZeros(bit);
+            board[r][c] = 'Q';
+            backtrack(r + 1, n, cols | bit, (d1 | bit) << 1, (d2 | bit) >>> 1, board, res);
+            board[r][c] = '.';
+            avail ^= bit;
+        }
+    }
+}
