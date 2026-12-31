@@ -1,0 +1,31 @@
+class Solution {
+    public void solveSudoku(char[][] board) {
+        solve(board);
+    }
+
+    private boolean solve(char[][] b) {
+        for (int r = 0; r < 9; r++) {
+            for (int c = 0; c < 9; c++) {
+                if (b[r][c] != '.') continue;
+                for (char d = '1'; d <= '9'; d++) {
+                    if (valid(b, r, c, d)) {
+                        b[r][c] = d;
+                        if (solve(b)) return true;
+                        b[r][c] = '.';
+                    }
+                }
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private boolean valid(char[][] b, int r, int c, char d) {
+        int boxR = (r / 3) * 3, boxC = (c / 3) * 3;
+        for (int i = 0; i < 9; i++) {
+            if (b[r][i] == d || b[i][c] == d) return false;
+            if (b[boxR + i / 3][boxC + i % 3] == d) return false;
+        }
+        return true;
+    }
+}
